@@ -1,3 +1,4 @@
+"""CR-1: US-10, сохранность доски и изоляция владельцев."""
 import pytest
 from sqlalchemy.orm import Session
 from models.models import Investigation

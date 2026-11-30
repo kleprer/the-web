@@ -1,0 +1,276 @@
+
+> frontend@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/tests/pages/BoardSelection.test.tsx
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+FAIL src/tests/pages/BoardSelection.test.tsx
+  ✕ US-10: archive, reopen list and restore from the screen (1028 ms)
+  ✕ rejected archive shows an error and keeps the investigation (1004 ms)
+
+  ● US-10: archive, reopen list and restore from the screen
+
+    Unable to find role="button" and name "В архив"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"bg-[#151516] text-white min-h-screen"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"container mx-auto px-8 py-12 mt-[5rem]"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-3xl font-semibold text-center mb-12"[39m
+            [36m>[39m
+              [0mвыбор доски расследования[0m
+            [36m</h1>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-8 justify-center items-start flex-col md:flex-row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"border-2 border-white border-opacity-50 rounded-lg bg-transparent w-80 h-96 flex flex-col items-center justify-center cursor-pointer hover:border-opacity-100 hover:bg-white hover:bg-opacity-5 transition-all duration-200"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-label[39m=[32m"plus"[39m
+                  [33mclass[39m=[32m"anticon anticon-plus text-6xl text-white mb-4"[39m
+                  [33mrole[39m=[32m"img"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mdata-icon[39m=[32m"plus"[39m
+                    [33mfill[39m=[32m"currentColor"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mheight[39m=[32m"1em"[39m
+                    [33mviewBox[39m=[32m"64 64 896 896"[39m
+                    [33mwidth[39m=[32m"1em"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-xl text-white font-semibold"[39m
+                [36m>[39m
+                  [0mсоздать новое расследование[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"border-2 border-white border-opacity-50 rounded-lg bg-transparent w-80 h-96 flex flex-col"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"p-6 border-b border-white border-opacity-30"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33mclass[39m=[32m"text-2xl font-semibold text-white text-center"[39m
+                  [36m>[39m
+                    [0mваши расследования[0m
+                  [36m</h2>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"border border-white border-opacity-30 rounded-lg p-4 cursor-pointer hover:border-opacity-100 hover:bg-white hover:bg-opacity-5 transition-all duration-200"[39m
+                  [36m>[39m
+                    [36m<h3[39m
+                      [33mclass[39m=[32m"text-lg font-medium text-white mb-1 line-clamp-2"[39m
+                    [36m>[39m
+                      [0mЗакупка автобусов[0m
+                    [36m</h3>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-sm text-gray-400 line-clamp-2"[39m
+                    [36m>[39m
+                      [0mКонтракт № 17[0m
+                    [36m</p>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-xs text-gray-500 mt-2"[39m
+                    [36m>[39m
+                      [0mсоздано: [0m
+                      [0m11/30/2026[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"p-4 border-t border-white border-opacity-30"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-sm text-gray-400 text-center"[39m
+                  [36m>[39m
+                    [0mпоказано [0m
+                    [0m1[0m
+                    [0m из [0m
+                    [0m1[0m
+                    [0m расследований[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center mt-12 text-gray-400"[39m
+            [36m>[39m
+              [36m<p>[39m
+                [0mвыберите существующее расследование или создайте новое[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      25 |   api.restoreInvestigation.mockImplementation(async () => { archived = false; });
+      26 |   render(<BoardSelection />);
+    > 27 |   fireEvent.click(await screen.findByRole('button', { name: 'В архив' }));
+         |                                ^
+      28 |   await screen.findByText('Нет активных расследований');
+      29 |   expect(api.archiveInvestigation).toHaveBeenCalledWith(17);
+      30 |   fireEvent.click(screen.getByRole('button', { name: 'Архив' }));
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at findByRole (node_modules/@testing-library/dom/dist/query-helpers.js:86:33)
+      at Object.<anonymous> (src/tests/pages/BoardSelection.test.tsx:27:32)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+      at _run10000 (node_modules/@jest/core/build/cli/index.js:320:7)
+      at runCLI (node_modules/@jest/core/build/cli/index.js:173:3)
+
+  ● rejected archive shows an error and keeps the investigation
+
+    Unable to find role="button" and name "В архив"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"bg-[#151516] text-white min-h-screen"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"container mx-auto px-8 py-12 mt-[5rem]"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-3xl font-semibold text-center mb-12"[39m
+            [36m>[39m
+              [0mвыбор доски расследования[0m
+            [36m</h1>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-8 justify-center items-start flex-col md:flex-row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"border-2 border-white border-opacity-50 rounded-lg bg-transparent w-80 h-96 flex flex-col items-center justify-center cursor-pointer hover:border-opacity-100 hover:bg-white hover:bg-opacity-5 transition-all duration-200"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-label[39m=[32m"plus"[39m
+                  [33mclass[39m=[32m"anticon anticon-plus text-6xl text-white mb-4"[39m
+                  [33mrole[39m=[32m"img"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mdata-icon[39m=[32m"plus"[39m
+                    [33mfill[39m=[32m"currentColor"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mheight[39m=[32m"1em"[39m
+                    [33mviewBox[39m=[32m"64 64 896 896"[39m
+                    [33mwidth[39m=[32m"1em"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-xl text-white font-semibold"[39m
+                [36m>[39m
+                  [0mсоздать новое расследование[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"border-2 border-white border-opacity-50 rounded-lg bg-transparent w-80 h-96 flex flex-col"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"p-6 border-b border-white border-opacity-30"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33mclass[39m=[32m"text-2xl font-semibold text-white text-center"[39m
+                  [36m>[39m
+                    [0mваши расследования[0m
+                  [36m</h2>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"border border-white border-opacity-30 rounded-lg p-4 cursor-pointer hover:border-opacity-100 hover:bg-white hover:bg-opacity-5 transition-all duration-200"[39m
+                  [36m>[39m
+                    [36m<h3[39m
+                      [33mclass[39m=[32m"text-lg font-medium text-white mb-1 line-clamp-2"[39m
+                    [36m>[39m
+                      [0mЗакупка автобусов[0m
+                    [36m</h3>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-sm text-gray-400 line-clamp-2"[39m
+                    [36m>[39m
+                      [0mКонтракт № 17[0m
+                    [36m</p>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-xs text-gray-500 mt-2"[39m
+                    [36m>[39m
+                      [0mсоздано: [0m
+                      [0m11/30/2026[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"p-4 border-t border-white border-opacity-30"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-sm text-gray-400 text-center"[39m
+                  [36m>[39m
+                    [0mпоказано [0m
+                    [0m1[0m
+                    [0m из [0m
+                    [0m1[0m
+                    [0m расследований[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center mt-12 text-gray-400"[39m
+            [36m>[39m
+              [36m<p>[39m
+                [0mвыберите существующее расследование или создайте новое[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      42 |   api.archiveInvestigation.mockRejectedValue(new Error('404'));
+      43 |   render(<BoardSelection />);
+    > 44 |   fireEvent.click(await screen.findByRole('button', { name: 'В архив' }));
+         |                                ^
+      45 |   await screen.findByRole('alert');
+      46 |   expect(screen.getByRole('button', { name: 'Закупка автобусов' })).toBeTruthy();
+      47 |   await waitFor(() => expect(api.archiveInvestigation).toHaveBeenCalledTimes(1));
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at findByRole (node_modules/@testing-library/dom/dist/query-helpers.js:86:33)
+      at Object.<anonymous> (src/tests/pages/BoardSelection.test.tsx:44:32)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+      at _run10000 (node_modules/@jest/core/build/cli/index.js:320:7)
+      at runCLI (node_modules/@jest/core/build/cli/index.js:173:3)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        4.449 s
+Ran all test suites within paths "src/tests/pages/BoardSelection.test.tsx".
