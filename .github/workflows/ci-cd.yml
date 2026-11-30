@@ -1,10 +1,8 @@
 name: CI/CD Pipeline
 
+# Legacy pipeline; release PR checks live in lab-4.yml.
 on:
-  push:
-    branches: [ main, master, develop ]
-  pull_request:
-    branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   lint:
