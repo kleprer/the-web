@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.3.5, pluggy-1.7.0 -- /workspace/scratch/c0d0dd0857dd/lab6-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/c0d0dd0857dd/lab6/the-web-main
+plugins: anyio-3.7.1
+collecting ... collected 17 items
+
+tests/test_archive.py::test_archive_restore_preserves_materials PASSED   [  5%]
+tests/test_archive.py::test_foreign_investigation_is_not_changed[archive-False] PASSED [ 11%]
+tests/test_archive.py::test_foreign_investigation_is_not_changed[restore-True] PASSED [ 17%]
+tests/test_archive.py::test_missing_investigation[archive] PASSED        [ 23%]
+tests/test_archive.py::test_missing_investigation[restore] PASSED        [ 29%]
+tests/test_archive.py::test_invalid_archive_filter_does_not_change_data PASSED [ 35%]
+tests/test_investigation_contract.py::test_create_investigation_success PASSED [ 41%]
+tests/test_investigation_contract.py::test_create_investigation_without_title PASSED [ 47%]
+tests/test_investigation_contract.py::test_create_investigation_without_description PASSED [ 52%]
+tests/test_investigation_contract.py::test_create_investigation_ignores_supplied_user_id PASSED [ 58%]
+tests/test_release.py::test_fr1_fr9_signup_login_and_list PASSED         [ 64%]
+tests/test_release.py::test_fr9_duplicate_registration PASSED            [ 70%]
+tests/test_release.py::test_fr2_fr3_board_links_persist PASSED           [ 76%]
+tests/test_release.py::test_fr4_timeline_persists_and_missing_title_rejected PASSED [ 82%]
+tests/test_release.py::test_fr5_upload_download_bytes PASSED             [ 88%]
+tests/test_release.py::test_fr8_assign_manager_persists_for_demo_username PASSED [ 94%]
+tests/test_release.py::test_fr10_archive_with_real_login PASSED          [100%]
+
+=============================== warnings summary ===============================
+backend/app/database.py:13
+  /workspace/scratch/c0d0dd0857dd/lab6/the-web-main/backend/app/database.py:13: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+../../lab6-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:268
+../../lab6-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:268
+../../lab6-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:268
+../../lab6-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:268
+tests/test_release.py::test_fr1_fr9_signup_login_and_list
+  /workspace/scratch/c0d0dd0857dd/lab6-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:268: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/test_release.py: 10 warnings
+  /workspace/scratch/c0d0dd0857dd/lab6/the-web-main/backend/app/utils/jwt.py:12: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+
+tests/test_release.py: 10 warnings
+  /workspace/scratch/c0d0dd0857dd/lab6/the-web-main/backend/app/utils/jwt.py:20: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+
+tests/test_release.py: 24 warnings
+  /workspace/scratch/c0d0dd0857dd/lab6-venv/lib/python3.12/site-packages/jose/jwt.py:311: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = timegm(datetime.utcnow().utctimetuple())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 17 passed, 50 warnings in 0.86s ========================

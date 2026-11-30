@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/tests/pages/BoardSelection.test.tsx
+
+PASS src/tests/pages/BoardSelection.test.tsx
+  ✓ US-10: archive, reopen list and restore from the screen (275 ms)
+  ✓ rejected archive shows an error and keeps the investigation (42 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        2.737 s
+Ran all test suites within paths "src/tests/pages/BoardSelection.test.tsx".

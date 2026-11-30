@@ -2,10 +2,12 @@ import { apiService } from '../../services/api';
 
 
 describe('ApiService', () => {
-  const mockFetch = global.fetch as jest.Mock;
+  const mockFetch = jest.fn();
+  global.fetch = mockFetch;
   
   beforeEach(() => {
     jest.clearAllMocks();
+    mockFetch.mockReset();
     localStorage.clear();
     apiService.clearTokens();
   });
@@ -33,7 +35,7 @@ describe('ApiService', () => {
       
       expect(result).toEqual(mockResponse);
       expect(mockFetch).toHaveBeenCalledWith(
-        'http://localhost:8000/auth/login',
+        '/api/auth/login',
         expect.objectContaining({
           method: 'POST',
           body: JSON.stringify({ username: 'testuser', password: 'password123' }),
@@ -210,7 +212,7 @@ describe('ApiService', () => {
       
       expect(result).toEqual(mockResponse);
       expect(mockFetch).toHaveBeenCalledWith(
-        'http://localhost:8000/files/upload/1',
+        '/api/files/upload/1',
         expect.objectContaining({
           method: 'POST',
         })
