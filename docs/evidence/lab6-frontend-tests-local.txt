@@ -1,0 +1,402 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/tests/pages/BoardSelection.test.tsx src/tests/services/api.test.ts
+
+PASS src/tests/services/api.test.ts
+  ● Console
+
+    console.log
+      📡 ApiService инициализирован:
+
+      at new ApiService (src/services/api.tsx:17:13)
+
+    console.log
+         Access Token: нет
+
+      at new ApiService (src/services/api.tsx:18:13)
+
+    console.log
+         Refresh Token: нет
+
+      at new ApiService (src/services/api.tsx:19:13)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      🔐 Попытка входа: { username: 'testuser' }
+
+      at ApiService.login (src/services/api.tsx:142:15)
+
+    console.log
+      📤 POST /auth/login
+
+      at ApiService.request (src/services/api.tsx:95:13)
+
+    console.log
+         Headers: { 'Content-Type': 'application/json', Authorization: 'none' }
+
+      at ApiService.request (src/services/api.tsx:96:13)
+
+    console.log
+      📥 Response from /auth/login: {
+        access_token: 'test_access',
+        refresh_token: 'test_refresh',
+        user_id: 1,
+        username: 'testuser',
+        email: 'test@example.com',
+        roles: [ 'user' ]
+      }
+
+      at ApiService.request (src/services/api.tsx:131:15)
+
+    console.log
+      ✅ Успешный вход. Ответ сервера: {
+        access_token: 'test_access',
+        refresh_token: 'test_refresh',
+        user_id: 1,
+        username: 'testuser',
+        email: 'test@example.com',
+        roles: [ 'user' ]
+      }
+
+      at ApiService.login (src/services/api.tsx:149:15)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      🔐 Попытка входа: { username: 'wrong' }
+
+      at ApiService.login (src/services/api.tsx:142:15)
+
+    console.log
+      📤 POST /auth/login
+
+      at ApiService.request (src/services/api.tsx:95:13)
+
+    console.log
+         Headers: { 'Content-Type': 'application/json', Authorization: 'none' }
+
+      at ApiService.request (src/services/api.tsx:96:13)
+
+    console.error
+      ❌ HTTP error 401 for /auth/login
+
+      123 |
+      124 |       if (!response.ok) {
+    > 125 |         console.error(`❌ HTTP error ${response.status} for ${endpoint}`);
+          |                 ^
+      126 |         const errorData = await response.json().catch(() => ({}));
+      127 |         return Promise.reject(new Error(errorData.detail || `HTTP error ${response.status}`));
+      128 |       }
+
+      at ApiService.request (src/services/api.tsx:125:17)
+      at ApiService.login (src/services/api.tsx:144:24)
+      at Object.<anonymous> (src/tests/services/api.test.ts:53:7)
+
+    console.error
+      ❌ Ошибка входа: Error: Invalid credentials
+          at ApiService.request (/workspace/scratch/c0d0dd0857dd/lab6/the-web-main/frontend/src/services/api.tsx:127:31)
+          at ApiService.login (/workspace/scratch/c0d0dd0857dd/lab6/the-web-main/frontend/src/services/api.tsx:144:24)
+          at Object.<anonymous> (/workspace/scratch/c0d0dd0857dd/lab6/the-web-main/frontend/src/tests/services/api.test.ts:53:7)
+
+      157 |       
+      158 |     } catch (error) {
+    > 159 |       console.error('❌ Ошибка входа:', error);
+          |               ^
+      160 |       throw error;
+      161 |     }
+      162 |   }
+
+      at ApiService.login (src/services/api.tsx:159:15)
+      at Object.<anonymous> (src/tests/services/api.test.ts:53:7)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      📝 Регистрация: { username: 'newuser', email: 'new@example.com' }
+
+      at ApiService.signup (src/services/api.tsx:166:15)
+
+    console.log
+      📤 POST /auth/signup
+
+      at ApiService.request (src/services/api.tsx:95:13)
+
+    console.log
+         Headers: { 'Content-Type': 'application/json', Authorization: 'none' }
+
+      at ApiService.request (src/services/api.tsx:96:13)
+
+    console.log
+      📥 Response from /auth/signup: {
+        access_token: 'test_access',
+        refresh_token: 'test_refresh',
+        user_id: 1,
+        username: 'newuser',
+        email: 'new@example.com',
+        roles: [ 'user' ]
+      }
+
+      at ApiService.request (src/services/api.tsx:131:15)
+
+    console.log
+      ✅ Успешная регистрация. Ответ сервера: {
+        access_token: 'test_access',
+        refresh_token: 'test_refresh',
+        user_id: 1,
+        username: 'newuser',
+        email: 'new@example.com',
+        roles: [ 'user' ]
+      }
+
+      at ApiService.signup (src/services/api.tsx:173:15)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      📤 GET /test-endpoint
+
+      at ApiService.request (src/services/api.tsx:95:13)
+
+    console.log
+         Headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ***' }
+
+      at ApiService.request (src/services/api.tsx:96:13)
+
+    console.log
+      🔄 Токен истек, пробуем обновить...
+
+      at ApiService.request (src/services/api.tsx:107:17)
+
+    console.log
+      🔄 Попытка обновить access token...
+
+      at ApiService.refreshAccessToken (src/services/api.tsx:48:15)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      ✅ Токен обновлен
+
+      at ApiService.refreshAccessToken (src/services/api.tsx:72:15)
+
+    console.log
+      📥 Response from /test-endpoint: { data: 'success' }
+
+      at ApiService.request (src/services/api.tsx:131:15)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      📤 GET /investigations/?user_id=1
+
+      at ApiService.request (src/services/api.tsx:95:13)
+
+    console.log
+         Headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ***' }
+
+      at ApiService.request (src/services/api.tsx:96:13)
+
+    console.log
+      📥 Response from /investigations/?user_id=1: [
+        {
+          id: 1,
+          title: 'Investigation 1',
+          description: 'Desc 1',
+          user_id: 1,
+          created_at: '2024-01-01'
+        },
+        {
+          id: 2,
+          title: 'Investigation 2',
+          description: 'Desc 2',
+          user_id: 1,
+          created_at: '2024-01-02'
+        }
+      ]
+
+      at ApiService.request (src/services/api.tsx:131:15)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      📤 POST /investigations/
+
+      at ApiService.request (src/services/api.tsx:95:13)
+
+    console.log
+         Headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ***' }
+
+      at ApiService.request (src/services/api.tsx:96:13)
+
+    console.log
+      📥 Response from /investigations/: {
+        id: 1,
+        title: 'New Investigation',
+        description: 'Test',
+        user_id: 1,
+        created_at: '2024-01-01'
+      }
+
+      at ApiService.request (src/services/api.tsx:131:15)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      📤 DELETE /investigations/1
+
+      at ApiService.request (src/services/api.tsx:95:13)
+
+    console.log
+         Headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ***' }
+
+      at ApiService.request (src/services/api.tsx:96:13)
+
+    console.log
+      📥 Response from /investigations/1: { message: 'Investigation deleted successfully' }
+
+      at ApiService.request (src/services/api.tsx:131:15)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      📤 Загрузка файла: { investigationId: 1, fileName: 'test.txt', trust_level: undefined }
+
+      at ApiService.uploadFile (src/services/api.tsx:301:13)
+
+    console.log
+      📥 Файл загружен: {
+        id: 1,
+        filename: 'test.txt',
+        file_type: 'document',
+        file_size: 12,
+        uploaded_at: '2024-01-01',
+        title: 'test.txt'
+      }
+
+      at ApiService.uploadFile (src/services/api.tsx:326:13)
+
+    console.log
+      🗑️ Токены удалены
+
+      at ApiService.clearTokens (src/services/api.tsx:43:13)
+
+    console.log
+      💾 Токены сохранены в localStorage
+
+      at ApiService.setTokens (src/services/api.tsx:34:13)
+
+    console.log
+      📤 GET /files/filter?investigation_id=1&file_type=image&page=1&limit=12
+
+      at ApiService.request (src/services/api.tsx:95:13)
+
+    console.log
+         Headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ***' }
+
+      at ApiService.request (src/services/api.tsx:96:13)
+
+    console.log
+      📥 Response from /files/filter?investigation_id=1&file_type=image&page=1&limit=12: {
+        items: [
+          { id: 1, filename: 'file1.jpg', file_type: 'image' },
+          { id: 2, filename: 'file2.pdf', file_type: 'document' }
+        ],
+        total: 2,
+        page: 1,
+        pages: 1,
+        limit: 12
+      }
+
+      at ApiService.request (src/services/api.tsx:131:15)
+
+PASS src/tests/pages/BoardSelection.test.tsx
+
+Test Suites: 2 passed, 2 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        2.512 s, estimated 3 s
+Ran all test suites within paths "src/tests/pages/BoardSelection.test.tsx", "src/tests/services/api.test.ts".

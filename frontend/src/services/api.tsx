@@ -1,7 +1,7 @@
 import { LoginCredentials, SignupCredentials, AuthResponse, TokenRefreshResponse, UserInfoResponse, UploadMetadata, FileFilters, PaginatedFilesResponse } from '../types/api';
 import { Investigation, AppFile, TimelineEvent, BoardState, User } from '../types/index';
 
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
 
 class ApiService {
   private baseURL: string;
@@ -205,7 +205,7 @@ class ApiService {
   }
 
   async getInvestigations(userId?: number): Promise<Investigation[]> {
-    const endpoint = userId ? `/investigations?user_id=${userId}` : '/investigations';
+    const endpoint = userId ? `/investigations/?user_id=${userId}` : '/investigations/';
     return this.request<Investigation[]>(endpoint);
   }
 
@@ -222,7 +222,7 @@ class ApiService {
   }
 
   async createInvestigation(investigationData: Partial<Investigation>): Promise<Investigation> {
-    return this.request<Investigation>('/investigations', {
+    return this.request<Investigation>('/investigations/', {
       method: 'POST',
       body: JSON.stringify(investigationData),
     });

@@ -69,7 +69,7 @@ const EvidenceCard: React.FC<EvidenceCardProps> = ({ file, onDelete, onView, onD
 
   const getThumbnailUrl = (): string | null => {
     if (file.file_type === 'image') {
-      return `http://localhost:8000/files/download/${file.id}`;
+      return `/api/files/download/${file.id}`;
     }
     return null;
   };

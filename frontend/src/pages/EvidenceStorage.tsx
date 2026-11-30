@@ -181,7 +181,7 @@ const EvidenceStorage: React.FC = () => {
   };
 
   const handleDownloadFile = (file: AppFile) => {
-    const downloadUrl = `http://localhost:8000/files/download/${file.id}`;
+    const downloadUrl = `/api/files/download/${file.id}`;
     console.log('📥 скачивание файла:', downloadUrl);
     window.open(downloadUrl, '_blank');
   };

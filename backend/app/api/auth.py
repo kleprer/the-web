@@ -38,15 +38,6 @@ class TokenResponse(BaseModel):
 def get_roles_list(user):
     """Вспомогательная функция для получения списка ролей"""
     
-    # АВАРИЙНОЕ ПРИВЕДЕНИЕ ДЛЯ ИЗВЕСТНЫХ ПОЛЬЗОВАТЕЛЕЙ
-    if hasattr(user, 'username'):
-        if user.username == "admin":
-            print(f"⚠️ АВАРИЙНО: admin получает роль admin")
-            return ["admin"]
-        elif user.username == "manager":
-            print(f"⚠️ АВАРИЙНО: manager получает роль manager")
-            return ["manager"]
-    
     # Если roles уже список строк - отлично
     if isinstance(user.roles, list):
         # Проверяем, что все элементы - строки
