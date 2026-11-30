@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PlusOutlined } from '@ant-design/icons';
 import Navbar from '../components/Navbar';
@@ -17,22 +17,50 @@ const BoardSelection: React.FC = () => {
   const [newBoardDescription, setNewBoardDescription] = useState<string>('');
   const [creating, setCreating] = useState<boolean>(false);
 
-  const loadInvestigations = useCallback(async (): Promise<void> => {
-    if (!user?.id) return;
-    
-    try {
-      const data = await apiService.getInvestigations(user.id);
-      setInvestigations(data);
-    } catch (error) {
-      console.error('ошибка загрузки расследований:', error);
-    } finally {
-      setLoading(false);
-    }
-  }, [user?.id]);
+  const [archived, setArchived] = useState(false);
+  const [listError, setListError] = useState('');
+  const [changing, setChanging] = useState<number | null>(null);
+  const [revision, setRevision] = useState(0);
+  const requestId = useRef(0);
 
   useEffect(() => {
-    loadInvestigations();
-  }, [loadInvestigations]);
+    const id = ++requestId.current;
+    let cancelled = false;
+    if (!user?.id) return;
+    setLoading(true);
+    setListError('');
+    const request = archived
+      ? apiService.getArchivedInvestigations()
+      : apiService.getInvestigations(user.id);
+    request.then(data => {
+      if (!cancelled && id === requestId.current) setInvestigations(data);
+    }).catch(() => {
+      if (!cancelled && id === requestId.current) {
+        setInvestigations([]);
+        setListError('Не удалось загрузить расследования. Повторите попытку.');
+      }
+    }).finally(() => {
+      if (!cancelled && id === requestId.current) setLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, [user?.id, archived, revision]);
+
+  const changeArchiveState = async (investigation: Investigation): Promise<void> => {
+    setChanging(investigation.id);
+    setListError('');
+    try {
+      if (archived) {
+        await apiService.restoreInvestigation(investigation.id);
+      } else {
+        await apiService.archiveInvestigation(investigation.id);
+      }
+      setRevision(value => value + 1);
+    } catch {
+      setListError('Не удалось изменить состояние расследования. Данные не удалены; обновите список.');
+    } finally {
+      setChanging(null);
+    }
+  };
 
   const handleCreateNewBoard = (): void => {
     setShowCreateModal(true);
@@ -78,18 +106,7 @@ const BoardSelection: React.FC = () => {
     navigate(`/board/${boardId}`);
   };
 
-  const displayBoards = investigations.slice(0, 5);
-
-  if (loading) {
-    return (
-      <div className="bg-[#151516] min-h-screen text-white">
-        <Navbar currentBoardName='' />
-        <div className="container mx-auto px-8 py-12 mt-[5rem] text-center">
-          загрузка...
-        </div>
-      </div>
-    );
-  }
+  const displayBoards = investigations;
 
   return (
     <>
@@ -108,6 +125,17 @@ const BoardSelection: React.FC = () => {
             выбор доски расследования
           </h1>
           
+          <div className="flex gap-4 justify-center mb-6">
+            <button aria-pressed={!archived} disabled={changing !== null}
+              onClick={() => setArchived(false)}>Активные</button>
+            <button aria-pressed={archived} disabled={changing !== null}
+              onClick={() => setArchived(true)}>Архив</button>
+            <button disabled={loading || changing !== null}
+              onClick={() => setRevision(value => value + 1)}>Обновить список</button>
+          </div>
+          {listError && <p role="alert" className="text-red-400 text-center mb-4">{listError}</p>}
+          {loading && <p role="status" className="text-center">Загрузка...</p>}
+
           <div className="flex gap-8 justify-center items-start flex-col md:flex-row">
             <div 
               onClick={handleCreateNewBoard}
@@ -120,32 +148,37 @@ const BoardSelection: React.FC = () => {
             <div className="border-2 border-white border-opacity-50 rounded-lg bg-transparent w-80 h-96 flex flex-col">
               <div className="p-6 border-b border-white border-opacity-30">
                 <h2 className="text-2xl font-semibold text-white text-center">
-                  ваши расследования
+                  {archived ? 'архив расследований' : 'ваши расследования'}
                 </h2>
               </div>
               
               <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
-                {displayBoards.map((investigation) => (
+                {!loading && displayBoards.map((investigation) => (
                   <div
                     key={investigation.id}
-                    onClick={() => handleSelectBoard(investigation.id)}
                     className="border border-white border-opacity-30 rounded-lg p-4 cursor-pointer hover:border-opacity-100 hover:bg-white hover:bg-opacity-5 transition-all duration-200"
                   >
-                    <h3 className="text-lg font-medium text-white mb-1 line-clamp-2">
+                    <button className="text-lg font-medium text-white mb-1 line-clamp-2"
+                      onClick={() => handleSelectBoard(investigation.id)}>
                       {investigation.title}
-                    </h3>
+                    </button>
                     <p className="text-sm text-gray-400 line-clamp-2">
                       {investigation.description || 'без описания'}
                     </p>
                     <p className="text-xs text-gray-500 mt-2">
                       создано: {new Date(investigation.created_at).toLocaleDateString()}
                     </p>
+                    <button className="mt-3 text-blue-300 disabled:opacity-50"
+                      disabled={changing !== null}
+                      onClick={() => void changeArchiveState(investigation)}>
+                      {changing === investigation.id ? 'Сохранение...' : archived ? 'Восстановить' : 'В архив'}
+                    </button>
                   </div>
                 ))}
 
-                {displayBoards.length === 0 && (
+                {!loading && !listError && displayBoards.length === 0 && (
                   <div className="text-center text-gray-400 py-8">
-                    нет созданных расследований
+                    {archived ? 'Архив пуст' : 'Нет активных расследований'}
                   </div>
                 )}
               </div>

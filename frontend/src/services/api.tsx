@@ -209,6 +209,18 @@ class ApiService {
     return this.request<Investigation[]>(endpoint);
   }
 
+  async getArchivedInvestigations(): Promise<Investigation[]> {
+    return this.request<Investigation[]>('/investigations/?archived=true');
+  }
+
+  async archiveInvestigation(id: number): Promise<void> {
+    await this.request(`/investigations/${id}/archive`, { method: 'POST' });
+  }
+
+  async restoreInvestigation(id: number): Promise<void> {
+    await this.request(`/investigations/${id}/restore`, { method: 'POST' });
+  }
+
   async createInvestigation(investigationData: Partial<Investigation>): Promise<Investigation> {
     return this.request<Investigation>('/investigations', {
       method: 'POST',
