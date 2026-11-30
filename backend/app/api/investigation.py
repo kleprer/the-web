@@ -40,13 +40,14 @@ def create_investigation(
 
 @router.get("/", response_model=list[investigation.InvestigationResponse])
 def list_investigations(
+    archived: bool = False,
     current_user: models.User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Получить все расследования текущего пользователя"""
     investigations_list = db.query(models.Investigation).filter(
         models.Investigation.user_id == current_user.id,
-        models.Investigation.is_archived == False
+        models.Investigation.is_archived == archived
     ).all()
     return investigations_list
 
